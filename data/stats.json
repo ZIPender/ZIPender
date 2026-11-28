@@ -1482,6 +1482,10 @@
    {
     "date": "2026-11-27",
     "count": 0
+   },
+   {
+    "date": "2026-11-28",
+    "count": 0
    }
   ],
   "stars": {
@@ -1530,27 +1534,27 @@
  },
  "modrinth": {
   "cobblemon_expeditions": {
-   "downloads": 326616,
-   "followers": 77,
+   "downloads": 328297,
+   "followers": 78,
    "version": "1.8.2"
   }
  },
- "updated": "2026-11-27T04:49:24+00:00",
+ "updated": "2026-11-28T04:34:05+00:00",
  "curseforge": {
   "1722670": {
-   "downloads": 479,
+   "downloads": 484,
    "favorites": 24,
    "version": "1.0.1"
   },
   "1470428": {
-   "downloads": 109995,
+   "downloads": 110762,
    "favorites": 61,
    "version": "1.8.2"
   }
  },
  "releases": {
   "ZIPender/pkmn-randomizer-3ds": {
-   "downloads": 7393,
+   "downloads": 7460,
    "releases": 15
   }
  }
