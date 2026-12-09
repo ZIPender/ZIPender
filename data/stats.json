@@ -1,7 +1,7 @@
 {
  "github": {
   "created_at": "2024-12-17T17:58:15Z",
-  "contributions": 7894,
+  "contributions": 8164,
   "days": [
    {
     "date": "2025-12-07",
@@ -1133,7 +1133,7 @@
    },
    {
     "date": "2026-09-15",
-    "count": 0
+    "count": 3
    },
    {
     "date": "2026-09-16",
@@ -1141,7 +1141,7 @@
    },
    {
     "date": "2026-09-17",
-    "count": 0
+    "count": 1
    },
    {
     "date": "2026-09-18",
@@ -1149,11 +1149,11 @@
    },
    {
     "date": "2026-09-19",
-    "count": 2
+    "count": 4
    },
    {
     "date": "2026-09-20",
-    "count": 6
+    "count": 8
    },
    {
     "date": "2026-09-21",
@@ -1229,7 +1229,7 @@
    },
    {
     "date": "2026-10-09",
-    "count": 5
+    "count": 8
    },
    {
     "date": "2026-10-10",
@@ -1317,7 +1317,7 @@
    },
    {
     "date": "2026-10-31",
-    "count": 28
+    "count": 33
    },
    {
     "date": "2026-11-01",
@@ -1429,7 +1429,7 @@
    },
    {
     "date": "2026-11-28",
-    "count": 10
+    "count": 11
    },
    {
     "date": "2026-11-29",
@@ -1441,7 +1441,7 @@
    },
    {
     "date": "2026-12-01",
-    "count": 8
+    "count": 13
    },
    {
     "date": "2026-12-02",
@@ -1461,20 +1461,23 @@
    },
    {
     "date": "2026-12-06",
-    "count": 78
+    "count": 81
    },
    {
     "date": "2026-12-07",
-    "count": 51
+    "count": 60
    },
    {
     "date": "2026-12-08",
-    "count": 6
+    "count": 242
+   },
+   {
+    "date": "2026-12-09",
+    "count": 0
    }
   ],
   "stars": {
    "survivor": 0,
-   "imagevoter": 0,
    "imagesvoter-v2": 0,
    "ml-project": 0,
    "ml-final": 0,
@@ -1502,7 +1505,7 @@
    "pkmn-randomizer-3ds": "2.5.1",
    "zipDash": "1.0.5"
   },
-  "public_repos": 23,
+  "public_repos": 22,
   "languages": {
    "TypeScript": 763,
    "JavaScript": 647,
@@ -1518,27 +1521,27 @@
  },
  "modrinth": {
   "cobblemon_expeditions": {
-   "downloads": 341905,
+   "downloads": 343047,
    "followers": 80,
    "version": "1.8.3"
   }
  },
- "updated": "2026-12-08T08:01:50+00:00",
+ "updated": "2026-12-09T07:30:17+00:00",
  "curseforge": {
   "1722670": {
-   "downloads": 530,
+   "downloads": 538,
    "favorites": 25,
    "version": "1.0.1"
   },
   "1470428": {
-   "downloads": 118068,
-   "favorites": 72,
+   "downloads": 118679,
+   "favorites": 73,
    "version": "1.8.3"
   }
  },
  "releases": {
   "ZIPender/pkmn-randomizer-3ds": {
-   "downloads": 8233,
+   "downloads": 8298,
    "releases": 17
   }
  }
