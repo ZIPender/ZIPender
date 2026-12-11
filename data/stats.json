@@ -1,7 +1,7 @@
 {
  "github": {
   "created_at": "2024-12-17T17:58:15Z",
-  "contributions": 8190,
+  "contributions": 8241,
   "days": [
    {
     "date": "2025-12-07",
@@ -1477,7 +1477,11 @@
    },
    {
     "date": "2026-12-10",
-    "count": 10
+    "count": 27
+   },
+   {
+    "date": "2026-12-11",
+    "count": 34
    }
   ],
   "stars": {
@@ -1525,27 +1529,27 @@
  },
  "modrinth": {
   "cobblemon_expeditions": {
-   "downloads": 344547,
+   "downloads": 345757,
    "followers": 80,
    "version": "1.8.3"
   }
  },
- "updated": "2026-12-10T11:06:59+00:00",
+ "updated": "2026-12-11T11:56:09+00:00",
  "curseforge": {
   "1722670": {
-   "downloads": 539,
+   "downloads": 543,
    "favorites": 25,
    "version": "1.0.1"
   },
   "1470428": {
-   "downloads": 119307,
-   "favorites": 74,
+   "downloads": 119933,
+   "favorites": 75,
    "version": "1.8.3"
   }
  },
  "releases": {
   "ZIPender/pkmn-randomizer-3ds": {
-   "downloads": 8382,
+   "downloads": 8452,
    "releases": 17
   }
  }
