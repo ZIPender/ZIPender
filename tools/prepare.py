@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "src" / "img"
 FONTS = ROOT / "src" / "fonts"
 
-PERSO = Path("/mnt/slow/projects/perso")
+PERSO = Path("/mnt/fast2/projects/perso")
 SYSTEM_FONTS = Path("/usr/share/fonts/TTF")
 AVATAR_URL = "https://github.com/ZIPender.png?size=460"
 # "New textures" from the Cobblemon Expeditions Modrinth gallery: every board tier, in game.
