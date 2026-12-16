@@ -5,6 +5,8 @@
 #   {downloads|followers|version:modrinth/<slug>}         Modrinth
 #   {downloads|favorites|version:curseforge/<project id>} CurseForge (the numeric ID from the project's page)
 #   {downloads:releases/<owner>/<repo>}                   GitHub: every release file's downloads, added up
+#   {subscribers|favorites|version:steam/<file id>}       Steam Workshop (the id= in the item's link; version = the
+#                                                         number its latest change note starts with)
 #   {downloads:modrinth/<slug>+curseforge/<id>}           a sum; each part can name its own key, as in
 #   {followers:modrinth/<slug>+favorites:curseforge/<id>} (a part without a number yet adds nothing)
 # A badge, stat or fetch line whose number can't be fetched (and was never cached) is left out.
@@ -59,19 +61,18 @@ icon = "randomizer-icon.webp"
 accent = "#FF6B81"
 
 [[project]]
-id = "shadowbound"
-name = "Shadowbound"
-dir = "~/perso/Shadowbound"
-url = "https://www.curseforge.com/minecraft/mc-mods/shadowbound"
-badge = "v{version:curseforge/1722670}"
-tagline = "Bind the creatures you slay as Shadows: store them in your Sea Soul, summon them, march them in formations and ride them."
-tags = ["Java", "Fabric", "NeoForge", "MC 1.21.1"]
-# The first two stats that resolve are shown, so the ranks and formations step in until CurseForge answers.
-# Once it is on Modrinth, add +modrinth/<slug> to the downloads and +followers:modrinth/<slug> to the favorites.
-stats = [["md-download", "{downloads:curseforge/1722670} downloads"], ["fa-heart", "{favorites:curseforge/1722670} favorites"], ["md-ghost", "7 shadow ranks"], ["md-sword_cross", "9 formations"]]
-art = "shadowbound-summon.json"   # the Stone Saint summoned and recalled, made by tools/prepare.py
-icon = "shadowbound-icon.webp"
-accent = "#BD63FF"
+id = "prison-expanded"
+name = "Prison Expanded"
+dir = "~/perso/Rimworld-Prison-Expanded"
+url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3827258534"
+badge = "v{version:steam/3827258534}"
+tagline = "Run a real prison in RimWorld: security tiers, a daily regime, prison labor, sentences and parole, death row, riots and penal squads."
+tags = ["C#", "Harmony", "RimWorld 1.7"]
+# The Workshop's current subscribers and favorites; the tiers step in until Steam answers.
+stats = [["md-steam", "{subscribers:steam/3827258534} subscribers"], ["fa-heart", "{favorites:steam/3827258534} favorites"], ["md-handcuffs", "5 security tiers"]]
+art = "prison-canteen.webp"   # lunch in the canteen, made by tools/prepare.py
+icon = "prison-icon.webp"
+accent = "#E6C875"
 
 # `eza --tree` of what I work with. Icons are Nerd Font glyph names.
 [[stack]]

@@ -9,7 +9,7 @@ top-left, Albedo's feathers bottom-right).
 | --- | --- |
 | `../profile.toml` | Everything the profile says: fetch lines, projects, stack. Edit this. |
 | `build.py` | Renders `../assets/*.svg` and `../README.md`. |
-| `data.py` | Live numbers from GitHub (GraphQL), Modrinth and CurseForge, cached in `../data/stats.json`. |
+| `data.py` | Live numbers from GitHub (GraphQL), Modrinth, CurseForge and the Steam Workshop, cached in `../data/stats.json`. |
 | `fonts/` | JetBrains Mono Nerd Font (OFL). Each SVG embeds only the glyphs it uses. |
 | `img/`, `art/` | Pictures and corner art the SVGs embed, made by `../tools/prepare.py`. |
 
@@ -20,6 +20,7 @@ tools/refresh.sh             # fetch numbers, render, write .preview/{dark,light
 tools/refresh.sh --offline   # render from the cached numbers
 tools/preview.sh --open      # open the preview (animations play in a browser)
 .venv/bin/python tools/prepare.py   # rebuild src/img and src/fonts from the source art
+uvx --with pytest-cov pytest --cov=src   # the tests of data.py (tests/)
 ```
 
 The `refresh` workflow re-renders every day at midnight Zurich time (22:00 UTC in summer, 23:00 in winter),

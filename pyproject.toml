@@ -1,0 +1,7 @@
+# Only the test setup: the profile itself runs from tools/refresh.sh. Tests: uvx --with pytest-cov pytest --cov=src
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+relative_files = true

@@ -1,4 +1,5 @@
-"""Live numbers for the profile: GitHub (GraphQL), Modrinth and CurseForge, cached in data/stats.json.
+"""Live numbers for the profile: GitHub (GraphQL), Modrinth, CurseForge and the Steam Workshop, cached in
+data/stats.json.
 
 Every source falls back to the cached copy when it fails, so a flaky API never blanks a picture.
 """
@@ -36,10 +37,20 @@ query($login: String!) {
 """
 
 
-def _request(url, data=None, headers=None):
+def _read(url, data=None, headers=None):
     req = urllib.request.Request(url, data=data, headers={"User-Agent": "ZIPender-profile/1.0", **(headers or {})})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        return r.read().decode("utf-8", "replace")
+
+
+def _request(url, data=None, headers=None):
+    return json.loads(_read(url, data, headers))
+
+
+def _versions(text):
+    """The version numbers in `text` ("1.8.3", "1.21.1"), in order. Splitting on everything else keeps this linear."""
+    words = (w.strip(".") for w in re.split(r"[^\d.]+", text))
+    return [w for w in words if "." in w and all(w.split("."))]
 
 
 def fetch_github(login, token, hide_repos=(), hide_languages=()):
@@ -94,7 +105,7 @@ def fetch_curseforge(project_id):
     p = _request(f"https://api.curse.tools/v1/mods/{project_id}")["data"]
     files = sorted(p["latestFiles"], key=lambda f: f["fileDate"])
     files = [f for f in files if f["releaseType"] == 1] or files  # 1 = release, before betas and alphas
-    latest = re.findall(r"\d+(?:\.\d+)+", files[-1]["displayName"]) if files else []
+    latest = _versions(files[-1]["displayName"]) if files else []
     return {"downloads": p["downloadCount"], "favorites": p["favoriteCount"],
             "version": latest[-1] if latest else None}
 
@@ -112,11 +123,32 @@ def fetch_github_releases(repo):
         page += 1
 
 
+def fetch_steam(file_id):
+    """Current subscribers and favorites of a Steam Workshop item, by the ID in its link (Steam's public API wants no
+    key), and its version: the number its latest change note starts with ("1.3.5 : ..."). The change notes are only
+    on the item's page, so a version that can't be read there is left out and the cached one stays."""
+    form = f"itemcount=1&publishedfileids%5B0%5D={file_id}".encode()
+    item = _request("https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/", form)
+    item = item["response"]["publishedfiledetails"][0]
+    out = {"subscribers": item["subscriptions"], "favorites": item["favorited"]}
+    try:
+        page = _read(f"https://steamcommunity.com/sharedfiles/filedetails/changelog/{file_id}")
+    except Exception as e:  # noqa: BLE001 - the counts are still good
+        print(f"steam {file_id} change notes: {e}; keeping the cached version")
+        return out
+    for note in re.findall(r'<p id="\d+">([^<]*)', page):  # newest first; some updates have no note
+        if found := _versions(note.partition(":")[0]):
+            out["version"] = found[0]
+            break
+    return out
+
+
 # Outside projects named in profile.toml's placeholders, e.g. {downloads:modrinth/cobblemon_expeditions}, or
-# each part of a sum like {downloads:modrinth/cobblemon_expeditions+curseforge/1470428}.
+# each part of a sum like {downloads:modrinth/cobblemon_expeditions+curseforge/1470428}, or {favorites:steam/<id>}.
 PLACEHOLDER = re.compile(r"\{[^}]*\}")
-PROJECT_REF = re.compile(r"(modrinth|curseforge|releases)/([^+}]+)")
-FETCHERS = {"modrinth": fetch_modrinth, "curseforge": fetch_curseforge, "releases": fetch_github_releases}
+PROJECT_REF = re.compile(r"(modrinth|curseforge|releases|steam)/([^+}]+)")
+FETCHERS = {"modrinth": fetch_modrinth, "curseforge": fetch_curseforge, "releases": fetch_github_releases,
+            "steam": fetch_steam}
 
 
 def load(profile, offline=False):
@@ -144,9 +176,13 @@ def load(profile, offline=False):
     refs = {m for text in _all_text(profile) for ph in PLACEHOLDER.findall(text) for m in PROJECT_REF.findall(ph)}
     for site, project in sorted(refs):
         try:
-            cache.setdefault(site, {})[project] = FETCHERS[site](project)
+            fresh = FETCHERS[site](project)
         except Exception as e:  # noqa: BLE001
             print(f"{site} {project}: {e}; using the cached numbers")
+            continue
+        # A number the source left out this time (a version it couldn't read) keeps its cached value.
+        known = cache.setdefault(site, {}).get(project, {})
+        cache[site][project] = {**known, **{k: v for k, v in fresh.items() if v is not None}}
 
     cache["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     CACHE.parent.mkdir(parents=True, exist_ok=True)
