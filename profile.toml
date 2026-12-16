@@ -70,7 +70,7 @@ tagline = "Run a real prison in RimWorld: security tiers, a daily regime, prison
 tags = ["C#", "Harmony", "RimWorld 1.7"]
 # The Workshop's current subscribers and favorites; the tiers step in until Steam answers.
 stats = [["md-steam", "{subscribers:steam/3827258534} subscribers"], ["fa-heart", "{favorites:steam/3827258534} favorites"], ["md-handcuffs", "5 security tiers"]]
-art = "prison-canteen.webp"   # lunch in the canteen, made by tools/prepare.py
+art = "prison-lunch.json"   # lunch in the canteen on a loop, made by tools/prepare.py
 icon = "prison-icon.webp"
 accent = "#E6C875"
 

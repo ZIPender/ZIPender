@@ -7,13 +7,15 @@ the daily GitHub Action never needs this script, Pillow, or the paths below.
     .venv/bin/python tools/prepare.py
 """
 import io
+import json
+import math
 import subprocess
 import tempfile
 import urllib.request
 from pathlib import Path
 
 from fontTools.ttLib import TTFont
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter, ImageSequence
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "src" / "img"
@@ -28,10 +30,14 @@ DEMO_GIF = PERSO / "3ds-projects/pkmn-randomizer-3ds-release/media/demo.gif"
 # Frames of the demo GIF (as ImageMagick coalesces them) shown by the 3DS card, in order: pick a game, pick a
 # style, roll a seed, randomizing at 30 % and 73 %, game ready, title screen. The first is also the still frame.
 DEMO_FRAMES = [12, 20, 28, 76, 80, 84, 0]
-# The Prison Expanded card: lunch in the canteen, from the mod's Workshop screenshots, cut to the card's
-# 434 x 180 art shape around the full tables (x0, y0, x1, y1), and the mod's Workshop icon.
+# The Prison Expanded card plays lunch in the canteen: the Workshop gallery's Preview_lunch.gif (3 s of the trailer's
+# 09_lunch_tables clip at 10 fps, the camera held still), cut at its own size to the card's 434 x 180 art shape around
+# two full rows of tables and the food counter (x0, y0, x1, y1).
 PRISON = PERSO / "Rimworld-Prison-Expanded"
-CANTEEN_CROP = (760, 130, 1920, 611)
+LUNCH_GIF = PRISON / "branding/out/preview/Preview_lunch.gif"
+LUNCH_CROP = (0, 48, 520, 264)
+# The mod's Workshop icon without its transparent margin and black frame (8 px a side): the card's tile rounds it.
+ICON_CROP = (8, 8, 120, 120)
 
 
 def fetch(url):
@@ -69,9 +75,11 @@ def images():
     save(pixel_upscale(Image.open(PERSO / "Cobblemon_Expeditions/icon.png").convert("RGBA"), 1),
          "cobblemon-icon.webp", lossless=True)
 
-    canteen = Image.open(PRISON / "branding/shots/canteen_lunch.png").convert("RGB").crop(CANTEEN_CROP)
-    save(canteen.resize((868, 360), Image.LANCZOS), "prison-canteen.webp", quality=80)
-    save(Image.open(PRISON / "PrisonExpanded/About/ModIcon.png").convert("RGBA"), "prison-icon.webp", quality=90)
+    gif = Image.open(LUNCH_GIF)
+    lunch = [f.convert("RGB").crop(LUNCH_CROP) for f in ImageSequence.Iterator(gif)]
+    loop("prison-lunch", lunch, slot=gif.info["duration"] / 1000)
+    save(Image.open(PRISON / "PrisonExpanded/About/ModIcon.png").convert("RGBA").crop(ICON_CROP), "prison-icon.webp",
+         quality=90)
 
     media = PERSO / "3ds-projects/pkmn-randomizer-3ds-release/media"
     save(pixel_upscale(Image.open(media / "icon.png").convert("RGBA"), 3), "randomizer-icon.webp", lossless=True)
@@ -81,6 +89,34 @@ def images():
         for n, index in enumerate(DEMO_FRAMES):
             frame = Image.open(f"{tmp}/f_{index:03d}.png").convert("RGB")  # 800 x 980: both screens at 2x
             save(frame.resize((400, 490), Image.LANCZOS), f"randomizer-{n}.webp", quality=80)
+
+
+def loop(name, frames, slot, level=28, columns=6):
+    """A recording as build.py's art_loop plays it: the first frame as a still (<name>-scene.webp), then for each
+    later frame only what changed since the one before, as transparent cells of one sheet (<name>.webp) that pile up
+    until the loop starts over, and the timing in <name>.json. `slot` is how long each frame shows, in seconds."""
+    shown = frames[0].copy()  # what the card shows so far: the still and every cell on top of it
+    cells = []
+    for frame in frames[1:]:
+        # Compared with what is shown rather than with the frame before, so changes under `level` can't pile up; by the
+        # channel that changed most, so a change of colour at the same brightness counts too.
+        r, g, b = ImageChops.difference(frame, shown).split()
+        changed = ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v > level else 0)
+        changed = changed.filter(ImageFilter.MaxFilter(3))
+        cell = frame.copy()
+        cell.putalpha(changed)
+        cells.append(cell)
+        shown.paste(frame, (0, 0), changed)
+    w, h = frames[0].size
+    sheet = Image.new("RGBA", (columns * w, math.ceil(len(cells) / columns) * h))
+    for n, cell in enumerate(cells):
+        sheet.paste(cell, (n % columns * w, n // columns * h))
+    save(frames[0], f"{name}-scene.webp", quality=65)
+    save(sheet, f"{name}.webp", quality=65)
+    timing = {"scene": f"{name}-scene.webp", "sheet": f"{name}.webp", "size": [w, h], "columns": columns,
+              "cells": len(cells), "slot": slot, "slots": len(frames)}
+    (IMG / f"{name}.json").write_text(json.dumps(timing) + "\n")
+    print(f"  {name}.json{'':16} {len(cells)} cells of {w}x{h}, {len(frames)} slots of {slot} s")
 
 
 def fonts():

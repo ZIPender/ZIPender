@@ -13,6 +13,7 @@ import base64
 import datetime as dt
 import html
 import io
+import json
 import math
 import re
 import textwrap
@@ -587,14 +588,17 @@ def tall_card(p, n):
     if p["art"] == "3ds":
         art_3ds(svg, 35, art_h)
     else:
-        # a picture, fading into the card at the bottom
+        # a picture, or a recording (its .json, made by tools/prepare.py), fading into the card at the bottom
         fade = svg.id("fade")
         svg.defs.append(f'<linearGradient id="{fade}" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" '
                         f'stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
                         f'<mask id="{fade}m"><rect x="0" y="35" width="{w}" height="{art_h}" fill="url(#{fade})"/>'
                         f'</mask>')
-        art = (f'<image href="{img(p["art"])}" x="0" y="35" width="{w}" height="{art_h}" '
-               f'preserveAspectRatio="xMidYMid slice"/>')
+        if p["art"].endswith(".json"):
+            art = art_loop(svg, json.loads((SRC / "img" / p["art"]).read_text()), 35, art_h)
+        else:
+            art = (f'<image href="{img(p["art"])}" x="0" y="35" width="{w}" height="{art_h}" '
+                   f'preserveAspectRatio="xMidYMid slice"/>')
         svg.add(f'<g clip-path="url(#{clip})" mask="url(#{fade}m)">{art}</g>')
     icon_tile(svg, p, 18, 35 + art_h - 26, 58)
     svg.add(svg.text(90, 35 + art_h + 22, [(p["name"], C["fg"], True)], 19))
@@ -641,6 +645,24 @@ def art_3ds(svg, top, art_h, frames=7, hold=1.7):
         svg.add(f'<svg x="{sx}" y="{y0 + bez}" width="{sw}" height="{th}" viewBox="{vx} {vy} {vw} {vh}">'
                 f'{"".join(layers)}</svg>')
     svg.add(f'<rect x="1" y="{top + art_h - 3}" width="{w - 2}" height="3" fill="#E5482F"/>')
+
+
+def art_loop(svg, loop, top, art_h):
+    """A recording on a loop: its first frame as a picture, then one cell of a sheet per later frame, holding only
+    what changed since the frame before (the rest is transparent). Cell n shows from slot n + 1 until the loop starts
+    over, so the cells pile up into each frame in turn. Returns the markup."""
+    w, (fw, fh) = svg.w, loop["size"]
+    cols, slots = loop["columns"], loop["slots"]
+    sheet = svg.id("sheet")
+    svg.defs.append(f'<image id="{sheet}" href="{img(loop["sheet"])}" width="{cols * fw}" '
+                    f'height="{math.ceil(loop["cells"] / cols) * fh}"/>')
+    out = [f'<image href="{img(loop["scene"])}" x="0" y="{top}" width="{w}" height="{art_h}" '
+           f'preserveAspectRatio="xMidYMid slice"/>']
+    for n in range(loop["cells"]):
+        out.append(f'<svg x="0" y="{top}" width="{w}" height="{art_h}" viewBox="{n % cols * fw} {n // cols * fh} {fw} '
+                   f'{fh}" preserveAspectRatio="xMidYMid slice"><use href="#{sheet}" xlink:href="#{sheet}" opacity="0" '
+                   f'{flip(svg, n + 1, slots - n - 1, slots, loop["slot"])}/></svg>')
+    return "".join(out)
 
 
 def btop(p, n):
