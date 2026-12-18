@@ -1478,6 +1478,10 @@
    {
     "date": "2026-12-17",
     "count": 0
+   },
+   {
+    "date": "2026-12-18",
+    "count": 0
    }
   ],
   "stars": {
@@ -1496,7 +1500,7 @@
    "ezha": 0,
    "sprite-sheet-creator": 0,
    "awesome-agent-skills": 0,
-   "pkmn-randomizer-3ds": 51,
+   "pkmn-randomizer-3ds": 52,
    "cobblemon_expeditions_doc": 0,
    "zsh-config": 0,
    "ZIPender": 0,
@@ -1527,34 +1531,34 @@
  },
  "modrinth": {
   "cobblemon_expeditions": {
-   "downloads": 353115,
+   "downloads": 354091,
    "followers": 82,
    "version": "1.8.3"
   }
  },
- "updated": "2026-12-17T03:03:19+00:00",
+ "updated": "2026-12-18T01:57:39+00:00",
  "curseforge": {
   "1722670": {
-   "downloads": 643,
+   "downloads": 648,
    "favorites": 28,
    "version": "1.0.2"
   },
   "1470428": {
-   "downloads": 124089,
+   "downloads": 124686,
    "favorites": 79,
    "version": "1.8.3"
   }
  },
  "releases": {
   "ZIPender/pkmn-randomizer-3ds": {
-   "downloads": 8793,
+   "downloads": 8837,
    "releases": 17
   }
  },
  "steam": {
   "3827258534": {
-   "subscribers": 3786,
-   "favorites": 608,
+   "subscribers": 3808,
+   "favorites": 611,
    "version": "1.3.5"
   }
  }
