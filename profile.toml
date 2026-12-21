@@ -36,7 +36,7 @@ lines = [
 [[project]]
 id = "cobblemon-expeditions"
 name = "Cobblemon Expeditions"
-dir = "~/perso/Cobblemon_Expeditions"
+dir = "~/perso/Minecraft-Cobblemon-Expeditions"
 url = "https://modrinth.com/mod/cobblemon_expeditions"
 badge = "v{version:modrinth/cobblemon_expeditions}"
 tagline = "Send your Pokémon on timed expeditions for loot, XP and money. Type matchups, IVs and hazards decide how it goes, and the board upgrades in place from Copper to Netherite."

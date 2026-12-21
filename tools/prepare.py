@@ -72,7 +72,7 @@ def images():
 
     boards = fetch(BOARDS_URL).convert("RGB")
     save(cover(boards, 1040, 500, focus=(0.5, 0.42)), "cobblemon-boards.webp", quality=78)
-    save(pixel_upscale(Image.open(PERSO / "Cobblemon_Expeditions/icon.png").convert("RGBA"), 1),
+    save(pixel_upscale(Image.open(PERSO / "Minecraft-Cobblemon-Expeditions/icon.png").convert("RGBA"), 1),
          "cobblemon-icon.webp", lossless=True)
 
     gif = Image.open(LUNCH_GIF)
