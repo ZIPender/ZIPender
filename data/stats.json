@@ -1,7 +1,7 @@
 {
  "github": {
   "created_at": "2024-12-17T17:58:15Z",
-  "contributions": 11483,
+  "contributions": 11711,
   "days": [
    {
     "date": "2025-12-21",
@@ -1481,7 +1481,11 @@
    },
    {
     "date": "2026-12-25",
-    "count": 63
+    "count": 233
+   },
+   {
+    "date": "2026-12-26",
+    "count": 58
    }
   ],
   "stars": {
@@ -1508,14 +1512,15 @@
    "zipDash": 2,
    "zips-fakemon": 0,
    "shadowbound": 0,
-   "cobblemon-expeditions": 0
+   "cobblemon-expeditions": 0,
+   "clawful": 0
   },
   "releases": {
    "pteroCATrustPilotPlugin": "1",
    "pkmn-randomizer-3ds": "2.5.1",
    "zipDash": "1.0.5"
   },
-  "public_repos": 24,
+  "public_repos": 25,
   "languages": {
    "C#": 3547,
    "TypeScript": 864,
@@ -1533,34 +1538,34 @@
  },
  "modrinth": {
   "cobblemon_expeditions": {
-   "downloads": 406301,
+   "downloads": 414492,
    "followers": 82,
    "version": "1.8.3"
   }
  },
- "updated": "2026-12-25T02:54:41+00:00",
+ "updated": "2026-12-26T02:47:13+00:00",
  "curseforge": {
   "1722670": {
-   "downloads": 705,
-   "favorites": 29,
+   "downloads": 715,
+   "favorites": 30,
    "version": "1.0.2"
   },
   "1470428": {
-   "downloads": 129930,
-   "favorites": 83,
+   "downloads": 130640,
+   "favorites": 84,
    "version": "1.8.3"
   }
  },
  "releases": {
   "ZIPender/pkmn-randomizer-3ds": {
-   "downloads": 9249,
+   "downloads": 9300,
    "releases": 17
   }
  },
  "steam": {
   "3827258534": {
-   "subscribers": 4022,
-   "favorites": 629,
+   "subscribers": 4061,
+   "favorites": 630,
    "version": "1.3.5"
   }
  }
